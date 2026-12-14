@@ -67,3 +67,9 @@ stopifnot(identical(fit$local_surrogate$coefficient, replay$local_surrogate$coef
 invalid <- importance(function(a, k) a + k, list(list(a = 1, k = 1), list(a = 2, k = 2)),
                       reference = list(a = 0, k = 1), fixed = "k")
 stopifnot(invalid$status == "ERROR", nrow(invalid$importance) == 0L)
+
+# Optional schema fields remain named and NULL across R versions.
+exported <- as_record(peek(function(a, flag) a, list(a = 2, flag = NULL),
+                           list(a = 1, flag = NULL)))
+stopifnot(exported$status == "OK", "origin" %in% names(exported$input_schema$flag),
+          is.null(exported$input_schema$flag$origin))

@@ -78,6 +78,7 @@ print.blackboxpeek <- function(x, ...) {
 as_record <- function(result) {
     stopifnot(inherits(result, "blackboxpeek"))
     encode <- function(z) {
+        if (is.null(z)) return(NULL)
         if (is.factor(z) || inherits(z, c("Date", "POSIXct", "difftime")))
             return(as.character(z))
         if (is.matrix(z)) return(lapply(seq_len(nrow(z)), function(i) encode(z[i, ])))
