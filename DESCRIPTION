@@ -1,0 +1,27 @@
+Package: blackboxpeeker
+Type: Package
+Title: Type-Aware Explanations for Reproducible Black-Box Functions
+Version: 0.1.0
+Authors@R: c(person("RiskDataScience GmbH", role = c("aut", "cph")),
+    person("Dimitrios", "Geromichalos", role = "cre",
+           email = "riskdatascience@web.de", comment = "Dr."))
+Description: Explains how changes to the inputs of a reproducible function
+    affect one or more outputs. Works with mathematical functions, decision
+    rules and prediction functions without requiring training data.
+    Generates comparisons for numeric, integer, logical, categorical and
+    selected structured inputs subject to user-defined constraints.
+    Computes exact or permutation-based Shapley values relative to a
+    reference call or weighted background sample following Lundberg and
+    Lee (2017) <doi:10.48550/arXiv.1705.07874>. Fits locally weighted
+    linear models following Ribeiro, Singh and Guestrin (2016)
+    <doi:10.1145/2939672.2939778> and evaluates their accuracy on held-out
+    cases. Provides scenario comparisons, response profiles, finite
+    differences, pairwise contrasts and mean absolute contributions across
+    specified cases. Reports assumptions, evaluation budgets and diagnostics
+    to help interpret results within the chosen input space.
+License: Apache License (== 2.0)
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports: graphics, stats
+URL: https://github.com/rds0001/blackboxpeeker-r
+BugReports: https://github.com/rds0001/blackboxpeeker-r/issues
